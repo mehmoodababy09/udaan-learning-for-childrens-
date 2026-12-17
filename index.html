@@ -1,0 +1,288 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UDAAN - Happy Learning World</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff8eb;
+ color:#333;
+ text-align:center;
+}
+header{
+ padding:35px 10px;
+ background:linear-gradient(110deg,#ffad64,#ffe47b,#9ce8dc);
+ color:white;
+}
+header h1{font-size:42px;margin:0}
+header p{font-size:22px;color:#493d32}
+nav{
+ background:#7846a5;
+ padding:15px;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+nav button{
+ border:0;
+ border-radius:30px;
+ background:#a477ca;
+ color:white;
+ padding:13px 20px;
+ font-size:17px;
+ cursor:pointer;
+}
+nav button:hover{background:#ff9eae}
+section{
+ display:none;
+ padding:30px 15px;
+ min-height:350px;
+}
+section.active{display:block}
+.welcome{
+ margin:10px auto;
+ max-width:850px;
+ border-radius:30px;
+ padding:35px 20px;
+ background:linear-gradient(120deg,#ffe1bb,#f7c9e9,#d8d6ff);
+}
+.welcome h2{color:#7846a5;font-size:30px}
+.welcome .emoji{font-size:90px}
+h2{color:#7846a5}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:15px;
+ max-width:1000px;
+ margin:20px auto;
+}
+.card{
+ background:white;
+ border-radius:20px;
+ padding:18px 10px;
+ box-shadow:0 3px 10px #ddd;
+}
+.card .pic{font-size:55px}
+.card h3{color:#7846a5}
+.card button{
+ background:#ff9db6;
+ border:0;
+ border-radius:20px;
+ padding:10px 15px;
+ color:white;
+ cursor:pointer;
+}
+.big{font-size:30px;color:#ff7d45}
+input,select{
+ padding:12px;
+ border-radius:10px;
+ border:1px solid #aaa;
+ margin:8px;
+}
+.video{
+ background:white;
+ border-radius:20px;
+ padding:20px;
+ margin:15px auto;
+ max-width:650px;
+}
+.video a{
+ display:inline-block;
+ background:#e84141;
+ color:white;
+ text-decoration:none;
+ padding:12px 20px;
+ border-radius:20px;
+}
+footer{
+ background:#7846a5;
+ color:white;
+ padding:25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌈 UDAAN 🌈</h1>
+<h2 style="color:white">Happy Learning World</h2>
+<p>Learn • Play • Grow • Shine ⭐</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('alphabet')">Alphabet</button>
+<button onclick="show('numbers')">Numbers</button>
+<button onclick="show('tables')">Tables</button>
+<button onclick="show('videos')">Videos</button>
+<button onclick="show('learn')">Learn More</button>
+<button onclick="show('about')">About</button>
+</nav>
+
+<section id="home" class="active">
+<div class="welcome">
+<h2>🎉 Welcome Little Stars! 🎉</h2>
+<div class="emoji">👧🏻 📚 👦🏻 🌈</div>
+<h3>Hello Dear Children!</h3>
+<p style="font-size:21px;line-height:1.7">
+Welcome to UDAAN Learning World. Here you can learn
+A to Z alphabets, numbers, multiplication tables,
+colours, fruits and animals. Watch cartoons,
+listen and learn happily!
+</p>
+<h2>🌟 Let's Learn Together! 🌟</h2>
+<button onclick="show('alphabet')">Start Learning 🚀</button>
+</div>
+</section>
+
+<section id="alphabet">
+<h2>🔤 Learn A to Z Alphabets</h2>
+<div class="grid" id="letters"></div>
+</section>
+
+<section id="numbers">
+<h2>🔢 Learn Numbers 1 to 100</h2>
+<div class="grid" id="nums"></div>
+</section>
+
+<section id="tables">
+<h2>✖️ Multiplication Tables</h2>
+<p>Choose your table</p>
+<select id="tableNo" onchange="makeTable()">
+</select>
+<div class="card" id="tableResult"></div>
+</section>
+
+<section id="videos">
+<h2>🎬 Children's Learning Videos</h2>
+<p>Tap Play Video to watch on YouTube.</p>
+
+<div class="video">
+<h3>🔤 ABC Alphabet Song</h3>
+<a href="https://www.youtube.com/results?search_query=ABC+alphabet+song+for+kids" target="_blank">▶ Play Video</a>
+</div>
+<div class="video">
+<h3>🔢 Numbers Song</h3>
+<a href="https://www.youtube.com/results?search_query=numbers+song+for+kids" target="_blank">▶ Play Video</a>
+</div>
+<div class="video">
+<h3>🍎 Fruits Names for Kids</h3>
+<a href="https://www.youtube.com/results?search_query=fruits+names+for+kids" target="_blank">▶ Play Video</a>
+</div>
+<div class="video">
+<h3>🐘 Animals Learning Cartoon</h3>
+<a href="https://www.youtube.com/results?search_query=animals+learning+cartoon+for+kids" target="_blank">▶ Play Video</a>
+</div>
+<div class="video">
+<h3>🌈 Colours Song</h3>
+<a href="https://www.youtube.com/results?search_query=colours+song+for+children" target="_blank">▶ Play Video</a>
+</div>
+</section>
+
+<section id="learn">
+<h2>🌻 More Fun Learning</h2>
+<div class="grid">
+<div class="card"><div class="pic">🍎</div><h3>Fruits</h3><p>Apple, Mango, Banana, Orange</p></div>
+<div class="card"><div class="pic">🐘</div><h3>Animals</h3><p>Elephant, Lion, Tiger, Rabbit</p></div>
+<div class="card"><div class="pic">🌹</div><h3>Flowers</h3><p>Rose, Lotus, Sunflower</p></div>
+<div class="card"><div class="pic">🌳</div><h3>Plants</h3><p>Save plants and grow trees!</p></div>
+<div class="card"><div class="pic">🌈</div><h3>Colours</h3><p>Red, Blue, Green, Yellow</p></div>
+<div class="card"><div class="pic">🧹</div><h3>Cleanliness</h3><p>Keep our surroundings clean.</p></div>
+</div>
+</section>
+
+<section id="about">
+<h2>💜 About UDAAN</h2>
+<div class="welcome">
+<div class="emoji">🌍📚🌈</div>
+<h3>Digital Learning Platform</h3>
+<p>UDAAN is a happy learning platform for rural
+government school children.</p>
+<p>Our goal is to make education simple, colourful,
+interesting and enjoyable for every child.</p>
+<h3>Learn Today, Shine Tomorrow! ⭐</h3>
+</div>
+</section>
+
+<footer>
+<h3>🌈 UDAAN Happy Learning World 🌈</h3>
+<p>Learn • Play • Grow • Shine</p>
+<p>Education for Every Child ❤️</p>
+</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+const alphabet=[
+['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],
+['D','Dog','🐶'],['E','Elephant','🐘'],['F','Fish','🐟'],
+['G','Grapes','🍇'],['H','Hen','🐔'],['I','Ice Cream','🍦'],
+['J','Juice','🧃'],['K','Kite','🪁'],['L','Lion','🦁'],
+['M','Mango','🥭'],['N','Nest','🪺'],['O','Orange','🍊'],
+['P','Parrot','🦜'],['Q','Queen','👸'],['R','Rose','🌹'],
+['S','Sun','☀️'],['T','Tiger','🐯'],['U','Umbrella','☂️'],
+['V','Van','🚐'],['W','Watch','⌚'],['X','Xylophone','🎵'],
+['Y','Yak','🐂'],['Z','Zebra','🦓']
+];
+
+alphabet.forEach(a=>{
+ document.getElementById('letters').innerHTML+=`
+ <div class="card">
+ <div class="pic">${a[2]}</div>
+ <div class="big">${a[0]}</div>
+ <h3>${a[0]} for ${a[1]}</h3>
+ <button onclick="speak('${a[0]} for ${a[1]}')">🔊 Listen</button>
+ </div>`;
+});
+
+for(let i=1;i<=100;i++){
+ document.getElementById('nums').innerHTML+=`
+ <div class="card">
+ <div class="big">${i}</div>
+ <button onclick="speak('${i}')">🔊 Listen</button>
+ </div>`;
+}
+
+for(let i=1;i<=20;i++){
+ document.getElementById('tableNo').innerHTML+=
+ `<option value="${i}">${i} Table</option>`;
+}
+
+function makeTable(){
+ let n=Number(document.getElementById('tableNo').value);
+ let html=`<h2>${n} Times Table</h2>`;
+ for(let i=1;i<=10;i++){
+ html+=`<p>${n} × ${i} = ${n*i}</p>`;
+ }
+ document.getElementById('tableResult').innerHTML=html;
+}
+
+function speak(word){
+ if('speechSynthesis' in window){
+ let msg=new SpeechSynthesisUtterance(word);
+ msg.lang='en-IN';
+ speechSynthesis.cancel();
+ speechSynthesis.speak(msg);
+ }
+}
+makeTable();
+</script>
+
+</body>
+</html>
